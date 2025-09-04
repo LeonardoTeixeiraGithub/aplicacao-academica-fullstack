@@ -1,0 +1,36 @@
+.container {
+  margin-top: 20px;
+}
+
+h2 {
+  color: #333;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #218838;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #5a6268;
+}
+
+.ms-2 {
+  margin-left: 0.5rem !important;
+}
+

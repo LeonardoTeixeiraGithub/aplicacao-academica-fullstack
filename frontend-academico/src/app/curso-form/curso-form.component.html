@@ -1,0 +1,56 @@
+<div class="container">
+  <div class="header">
+    <h2>{{ isEditMode ? 'Editar Curso' : 'Novo Curso' }}</h2>
+    <button class="btn btn-secondary" (click)="voltar()">
+      <i class="fas fa-arrow-left"></i> Voltar
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Carregando curso...</p>
+  </div>
+
+  <div *ngIf="!loading" class="form-container">
+    <form [formGroup]="cursoForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="nomeCurso">Nome do Curso *</label>
+        <input
+          type="text"
+          id="nomeCurso"
+          formControlName="nomeCurso"
+          class="form-control"
+          [class.is-invalid]="nomeCurso?.invalid && nomeCurso?.touched"
+          placeholder="Digite o nome do curso"
+        />
+        <div *ngIf="nomeCurso?.invalid && nomeCurso?.touched" class="invalid-feedback">
+          <div *ngIf="nomeCurso?.errors?.['required']">
+            O nome do curso é obrigatório
+          </div>
+          <div *ngIf="nomeCurso?.errors?.['maxlength']">
+            O nome do curso deve ter no máximo 100 caracteres
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="submitting"
+        >
+          <i class="fas fa-save"></i>
+          {{ submitting ? 'Salvando...' : (isEditMode ? 'Atualizar' : 'Salvar') }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="voltar()"
+          [disabled]="submitting"
+        >
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

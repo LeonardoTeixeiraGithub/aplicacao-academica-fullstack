@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="header">
+    <h2>Lista de Cursos</h2>
+    <button class="btn btn-primary" (click)="novoCurso()">
+      <i class="fas fa-plus"></i> Novo Curso
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Carregando cursos...</p>
+  </div>
+
+  <div *ngIf="!loading && cursos.length === 0" class="empty-state">
+    <p>Nenhum curso encontrado.</p>
+  </div>
+
+  <div *ngIf="!loading && cursos.length > 0" class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome do Curso</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let curso of cursos">
+          <td>{{ curso.idCurso }}</td>
+          <td>{{ curso.nomeCurso }}</td>
+          <td class="actions">
+            <button class="btn btn-sm btn-warning" (click)="editarCurso(curso.idCurso!)">
+              <i class="fas fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="excluirCurso(curso.idCurso!)">
+              <i class="fas fa-trash"></i> Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
